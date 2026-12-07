@@ -1,0 +1,8 @@
+node: WSAI-04
+GPU 0: Tesla V100-SXM2-32GB (UUID: GPU-0052bb29-c517-47b5-f702-481eed19c2a8)
+device: cuda  epochs: 2  run_name: smoke_temporal_adapter
+train videos: 40  val videos: 10
+model params: 4,635,397 (temporal adapter: 3,745,537)
+epoch   0  train_loss 1.5461  val_mAP 0.0006  bleeding_AP 0.0005  mechanical_AP 0.0007
+epoch   1  train_loss 1.4717  val_mAP 0.0081  bleeding_AP 0.0137  mechanical_AP 0.0025
+TRAINING OK, best val mAP 0.0081, run dir: /storage/projects/vinkle/surg_iae/code/kowshik/runs/smoke_temporal_adapter

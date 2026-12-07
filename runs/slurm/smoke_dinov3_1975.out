@@ -1,0 +1,12 @@
+node: WSAI-04
+GPU 0: Tesla V100-SXM2-32GB (UUID: GPU-553f8a22-8a00-3f3b-8ffd-2684beb47f7e)
+device: cuda
+HF_HOME: /storage/projects/vinkle/surg_iae/data/hf_home  HF_HUB_OFFLINE: 1
+load (from local cache, offline): 1.9s
+data config (input size, mean/std, etc): {'input_size': (3, 256, 256), 'interpolation': 'bicubic', 'mean': (0.485, 0.456, 0.406), 'std': (0.229, 0.224, 0.225), 'crop_pct': 1.0, 'crop_mode': 'center'}
+params: 21,586,944
+input image: /storage/projects/vinkle/datasets_pt_models/MultiBypass140/datasets/MultiBypass140/BernBypass70/frames/BBP01/BBP01_00000014.jpg size=(720, 576)
+pooled embedding shape: (1, 384) dtype=torch.float32
+forward pass: 2.417s
+peak GPU memory: 0.10 GB
+SMOKE TEST OK

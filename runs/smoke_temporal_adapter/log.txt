@@ -1,0 +1,4 @@
+epoch   0  train_loss 1.5461  val_mAP 0.0006  bleeding_AP 0.0005  mechanical_AP 0.0007
+  -> new best (val_mAP 0.0006), checkpoint_best.pt saved
+epoch   1  train_loss 1.4717  val_mAP 0.0081  bleeding_AP 0.0137  mechanical_AP 0.0025
+  -> new best (val_mAP 0.0081), checkpoint_best.pt saved

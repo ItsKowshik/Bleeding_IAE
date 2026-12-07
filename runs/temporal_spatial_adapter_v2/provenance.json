@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-09-30T10:10:18",
+  "hostname": "WSAI-04",
+  "slurm_job_id": "3185",
+  "python": "3.10.21",
+  "platform": "Linux-6.8.0-137-generic-x86_64-with-glibc2.39",
+  "torch": "2.7.1+cu118",
+  "cuda_available": true,
+  "git_commit": null,
+  "seed": 1234,
+  "epochs": 40,
+  "hidden_dim": 256,
+  "num_levels": 7,
+  "learning_rate": 0.0001,
+  "spatial_adapter_hidden": 128,
+  "best_val_mAP": 0.10952755235816439,
+  "total_seconds": 6486.6,
+  "command": "scripts/train_temporal_spatial_adapter.py --epochs 40 --run-name temporal_spatial_adapter_v2"
+}

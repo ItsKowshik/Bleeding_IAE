@@ -1,0 +1,5 @@
+device: cuda
+grid_size: (16, 16)  num_prefix_tokens: 5
+saved /storage/projects/vinkle/surg_iae/code/kowshik/docs/figures/attention_maps_bleeding_mechanical_background.png
+saved /storage/projects/vinkle/surg_iae/code/kowshik/docs/figures/pca_rgb_bleeding_vs_mechanical.png
+PATCH STRUCTURE VIZ OK

@@ -1,0 +1,46 @@
+node: WSAI-04
+GPU 0: Tesla V100-SXM2-32GB (UUID: GPU-553f8a22-8a00-3f3b-8ffd-2684beb47f7e)
+device: cuda  epochs: 40  run_name: temporal_spatial_adapter_v1
+train videos: 40  val videos: 10
+model params: 989,829 (spatial adapter: 99,969)
+epoch   0  train_loss 1.3998  val_mAP 0.0022  bleeding_AP 0.0024  mechanical_AP 0.0020
+epoch   1  train_loss 1.2497  val_mAP 0.0106  bleeding_AP 0.0181  mechanical_AP 0.0031
+epoch   2  train_loss 1.1384  val_mAP 0.0293  bleeding_AP 0.0545  mechanical_AP 0.0041
+epoch   3  train_loss 1.0627  val_mAP 0.0386  bleeding_AP 0.0736  mechanical_AP 0.0036
+epoch   4  train_loss 1.0285  val_mAP 0.0419  bleeding_AP 0.0804  mechanical_AP 0.0035
+epoch   5  train_loss 0.9802  val_mAP 0.0424  bleeding_AP 0.0815  mechanical_AP 0.0032
+epoch   6  train_loss 0.9502  val_mAP 0.0341  bleeding_AP 0.0641  mechanical_AP 0.0040
+epoch   7  train_loss 0.9297  val_mAP 0.0543  bleeding_AP 0.1015  mechanical_AP 0.0072
+epoch   8  train_loss 0.9401  val_mAP 0.0425  bleeding_AP 0.0755  mechanical_AP 0.0096
+epoch   9  train_loss 0.8912  val_mAP 0.0515  bleeding_AP 0.0974  mechanical_AP 0.0056
+epoch  10  train_loss 0.9050  val_mAP 0.0534  bleeding_AP 0.1027  mechanical_AP 0.0040
+epoch  11  train_loss 0.8464  val_mAP 0.0474  bleeding_AP 0.0922  mechanical_AP 0.0026
+epoch  12  train_loss 0.8399  val_mAP 0.0676  bleeding_AP 0.1330  mechanical_AP 0.0021
+epoch  13  train_loss 0.7865  val_mAP 0.0445  bleeding_AP 0.0875  mechanical_AP 0.0016
+epoch  14  train_loss 0.9198  val_mAP 0.0551  bleeding_AP 0.1063  mechanical_AP 0.0039
+epoch  15  train_loss 0.8163  val_mAP 0.0526  bleeding_AP 0.1020  mechanical_AP 0.0032
+epoch  16  train_loss 0.7948  val_mAP 0.0727  bleeding_AP 0.1423  mechanical_AP 0.0031
+epoch  17  train_loss 0.7466  val_mAP 0.0762  bleeding_AP 0.1482  mechanical_AP 0.0042
+epoch  18  train_loss 0.8054  val_mAP 0.0705  bleeding_AP 0.1380  mechanical_AP 0.0030
+epoch  19  train_loss 0.7444  val_mAP 0.0676  bleeding_AP 0.1318  mechanical_AP 0.0034
+epoch  20  train_loss 0.7251  val_mAP 0.0632  bleeding_AP 0.1242  mechanical_AP 0.0022
+epoch  21  train_loss 0.6990  val_mAP 0.0615  bleeding_AP 0.1212  mechanical_AP 0.0019
+epoch  22  train_loss 0.7033  val_mAP 0.0693  bleeding_AP 0.1353  mechanical_AP 0.0033
+epoch  23  train_loss 0.6639  val_mAP 0.0744  bleeding_AP 0.1477  mechanical_AP 0.0011
+epoch  24  train_loss 0.6871  val_mAP 0.0770  bleeding_AP 0.1512  mechanical_AP 0.0028
+epoch  25  train_loss 0.6826  val_mAP 0.0778  bleeding_AP 0.1526  mechanical_AP 0.0030
+epoch  26  train_loss 0.6687  val_mAP 0.0773  bleeding_AP 0.1512  mechanical_AP 0.0034
+epoch  27  train_loss 0.6827  val_mAP 0.0808  bleeding_AP 0.1598  mechanical_AP 0.0017
+epoch  28  train_loss 0.6436  val_mAP 0.0815  bleeding_AP 0.1596  mechanical_AP 0.0033
+epoch  29  train_loss 0.6396  val_mAP 0.0776  bleeding_AP 0.1456  mechanical_AP 0.0096
+epoch  30  train_loss 0.6247  val_mAP 0.0819  bleeding_AP 0.1589  mechanical_AP 0.0050
+epoch  31  train_loss 0.6143  val_mAP 0.0788  bleeding_AP 0.1563  mechanical_AP 0.0012
+epoch  32  train_loss 0.5837  val_mAP 0.0826  bleeding_AP 0.1639  mechanical_AP 0.0013
+epoch  33  train_loss 0.5746  val_mAP 0.0715  bleeding_AP 0.1413  mechanical_AP 0.0018
+epoch  34  train_loss 0.5839  val_mAP 0.0759  bleeding_AP 0.1505  mechanical_AP 0.0013
+epoch  35  train_loss 0.5657  val_mAP 0.0816  bleeding_AP 0.1616  mechanical_AP 0.0015
+epoch  36  train_loss 0.5329  val_mAP 0.0800  bleeding_AP 0.1585  mechanical_AP 0.0015
+epoch  37  train_loss 0.5432  val_mAP 0.0873  bleeding_AP 0.1728  mechanical_AP 0.0017
+epoch  38  train_loss 0.5381  val_mAP 0.0929  bleeding_AP 0.1836  mechanical_AP 0.0022
+epoch  39  train_loss 0.5312  val_mAP 0.0894  bleeding_AP 0.1766  mechanical_AP 0.0022
+TRAINING OK, best val mAP 0.0929, run dir: /storage/projects/vinkle/surg_iae/code/kowshik/runs/temporal_spatial_adapter_v1

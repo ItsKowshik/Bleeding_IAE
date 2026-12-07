@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-08-26T15:13:24",
+  "hostname": "wsai-worker01",
+  "slurm_job_id": "1989",
+  "python": "3.10.21",
+  "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+  "torch": "2.7.1+cu118",
+  "cuda_available": false,
+  "git_commit": null,
+  "seed": 1234,
+  "epochs": 40,
+  "hidden_dim": 256,
+  "num_levels": 7,
+  "learning_rate": 0.0001,
+  "best_val_mAP": 0.08675019524378806,
+  "total_seconds": 827.4,
+  "command": "scripts/train_temporal.py --epochs 40 --run-name temporal_v1"
+}

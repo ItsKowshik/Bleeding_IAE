@@ -1,0 +1,23 @@
+loading all cached embeddings...
+loaded 464789 embeddings
+corpus base rate: {'bleeding': '7.2364%', 'mechanical': '0.4972%', 'negative': '92.2664%'}
+
+computing top-10 own-video-excluded neighbors for 2311 mechanical, 2311 bleeding (sample), 2311 negative (sample) query frames...
+
+mechanical queries (n=2311, 23110 total neighbor slots):
+  neighbor is bleeding  :   5.40%   (corpus base rate   7.24%, enrichment 0.75x)
+  neighbor is mechanical:   0.60%   (corpus base rate   0.50%, enrichment 1.21x)
+  neighbor is negative  :  94.00%   (corpus base rate  92.27%, enrichment 1.02x)
+
+bleeding (control) queries (n=2311, 23110 total neighbor slots):
+  neighbor is bleeding  :  13.64%   (corpus base rate   7.24%, enrichment 1.89x)
+  neighbor is mechanical:   0.44%   (corpus base rate   0.50%, enrichment 0.88x)
+  neighbor is negative  :  85.92%   (corpus base rate  92.27%, enrichment 0.93x)
+
+negative (control) queries (n=2311, 23110 total neighbor slots):
+  neighbor is bleeding  :   6.29%   (corpus base rate   7.24%, enrichment 0.87x)
+  neighbor is mechanical:   0.42%   (corpus base rate   0.50%, enrichment 0.85x)
+  neighbor is negative  :  93.28%   (corpus base rate  92.27%, enrichment 1.01x)
+
+saved /storage/projects/vinkle/surg_iae/code/kowshik/docs/figures/nearest_neighbors_mechanical.png
+NEAREST NEIGHBOR CHECK OK

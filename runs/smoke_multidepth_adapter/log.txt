@@ -1,0 +1,1 @@
+epoch   0  train_loss 1.4670  val_mAP 0.0020  bleeding_AP 0.0014  mechanical_AP 0.0026

@@ -1,0 +1,287 @@
+node: WSAI-04
+GPU 0: Tesla V100-SXM2-32GB (UUID: GPU-a78f550a-9b9f-d162-65ec-2c82b2e18978)
+[2026-09-28 12:12:23] ================================================================================
+[2026-09-28 12:12:23] TRAINING CONFIGURATION
+[2026-09-28 12:12:23] ================================================================================
+[2026-09-28 12:12:23] Experiment Name: epoch40_stras_fold0
+[2026-09-28 12:12:23] Output Directory: /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs
+[2026-09-28 12:12:23] Log File: /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/results/train_20260928_121223.log
+[2026-09-28 12:12:23] 
+[2026-09-28 12:12:23] --- Model Configuration ---
+[2026-09-28 12:12:23] Model Name: ViT-L-14-336
+[2026-09-28 12:12:23] Pretrain: openai
+[2026-09-28 12:12:23] Image Size: 240
+[2026-09-28 12:12:23] Vision Adapter Type: MFCFC
+[2026-09-28 12:12:23] Features List (Layers): [6, 12, 18, 24]
+[2026-09-28 12:12:23] 
+[2026-09-28 12:12:23] --- Video Configuration ---
+[2026-09-28 12:12:23] CSV Directory: /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/dataset/mby140_N=300_Stride=200
+[2026-09-28 12:12:23] Number of Frames: 16
+[2026-09-28 12:12:23] Sample Mode: entropy_segment_jitter
+[2026-09-28 12:12:23] Temporal Per Layer: True
+[2026-09-28 12:12:23] Temporal Adapter Type: transf
+[2026-09-28 12:12:23] Temporal Transformer Layers: 6
+[2026-09-28 12:12:23] 
+[2026-09-28 12:12:23] --- Training Configuration ---
+[2026-09-28 12:12:23] Batch Size: 16
+[2026-09-28 12:12:23] Epochs: 40
+[2026-09-28 12:12:23] Learning Rate: 0.001
+[2026-09-28 12:12:23] Seed: 111
+[2026-09-28 12:12:23] 
+[2026-09-28 12:12:23] --- Prompt & Loss Configuration ---
+[2026-09-28 12:12:23] Object/Domain: Bleeding
+[2026-09-28 12:12:23] Text Mood: learnable_all
+[2026-09-28 12:12:23] Prompt Style: default
+[2026-09-28 12:12:23] Contrast Mood: yes
+[2026-09-28 12:12:23] Decision Type: mean
+[2026-09-28 12:12:23] Loss Type: sigmoid
+[2026-09-28 12:12:23] 
+[2026-09-28 12:12:23] --- System Configuration ---
+[2026-09-28 12:12:23] Device: cuda:0
+[2026-09-28 12:12:23] CUDA Available: True
+[2026-09-28 12:12:23] GPU Count: 1
+[2026-09-28 12:12:23]   GPU 0: Tesla V100-SXM2-32GB
+[2026-09-28 12:12:23] ================================================================================
+[2026-09-28 12:12:23] 
+No key.json found. Create a file with format: {"api_key": "YOUR-WANDB-API-KEY"}
+MFCFC
+Temporal config (transf): 4 adapters per branch, 6 transformer layers each, pool_mode=max
+Adapter LR (spatial + temporal): 0.001
+[2026-09-28 12:12:38] Using single GPU for training
+[2026-09-28 12:12:38] --- Model Parameters ---
+[2026-09-28 12:12:38] Total parameters: 789,312,769
+[2026-09-28 12:12:38] Trainable parameters: 361,662,464
+[2026-09-28 12:12:38]   - Temporal adapters: 340,690,944
+[2026-09-28 12:12:38]   - Spatial adapters: 20,971,520
+[2026-09-28 12:12:38] Frozen (CLIP backbone): 427,650,305
+[2026-09-28 12:12:38] 
+[2026-09-28 12:12:38] Warning: --temporal_per_layer is enabled. Shared temporal adapter is recommended first for stability.
+[2026-09-28 12:12:38] Weighted sampler enabled: class_counts=[934, 335] class_weights=[0.001071, 0.002985]
+[2026-09-28 12:12:38] --- Dataset Information ---
+[2026-09-28 12:12:38] Train CSV: /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/dataset/mby140_N=300_Stride=200/train.csv
+[2026-09-28 12:12:38] Val CSV: /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/dataset/mby140_N=300_Stride=200/val.csv
+[2026-09-28 12:12:38] Train samples: 1269
+[2026-09-28 12:12:38] Val samples: 363
+[2026-09-28 12:12:38] Train batches: 80
+[2026-09-28 12:12:38] Val batches: 23
+[2026-09-28 12:12:38] 
+sigmoid loss in the house
+learnable all
+[2026-09-28 12:12:38] LR schedule enabled: warmup_epochs=3.0, min_lr_ratio=0.1, total_steps=3200, warmup_steps=240
+[2026-09-28 12:12:38] Run dir: /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0
+[2026-09-28 12:12:38] Models dir: /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models
+[2026-09-28 12:12:38] Predictions dir: /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/predictions
+[2026-09-28 12:12:38] Results dir: /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/results
+[2026-09-28 12:12:38] Batch size: 16
+[2026-09-28 12:12:38] epoch 0:
+[2026-09-28 12:21:07] Train Loss: 5.7277
+Video AUC: 0.5760 AP: 0.3547 F1: 0.4377 AP_tIoU: 0.0470 Val Loss: 5.5007
+[2026-09-28 12:23:16] Val metrics: AUC=0.5760 AP=0.3547 F1=0.4377 AP_tIoU=0.0470 Val Loss=5.5007
+[2026-09-28 12:23:21] Saved best_f1 model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_f1.pth
+[2026-09-28 12:23:27] Saved best_ap model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_ap.pth
+[2026-09-28 12:23:32] Saved best_auc model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_auc.pth
+[2026-09-28 12:23:38] Saved best_ap_tiou model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_ap_tiou.pth
+[2026-09-28 12:23:38] epoch 1:
+[2026-09-28 12:32:11] Train Loss: 5.6379
+Video AUC: 0.4071 AP: 0.2442 F1: 0.2054 AP_tIoU: 0.0325 Val Loss: 5.8719
+[2026-09-28 12:34:21] Val metrics: AUC=0.4071 AP=0.2442 F1=0.2054 AP_tIoU=0.0325 Val Loss=5.8719
+[2026-09-28 12:34:21] epoch 2:
+[2026-09-28 12:42:31] Train Loss: 5.6391
+Video AUC: 0.6466 AP: 0.3642 F1: 0.0615 AP_tIoU: 0.0604 Val Loss: 5.5008
+[2026-09-28 12:44:42] Val metrics: AUC=0.6466 AP=0.3642 F1=0.0615 AP_tIoU=0.0604 Val Loss=5.5008
+[2026-09-28 12:44:48] Saved best_ap model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_ap.pth
+[2026-09-28 12:44:55] Saved best_auc model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_auc.pth
+[2026-09-28 12:45:01] Saved best_ap_tiou model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_ap_tiou.pth
+[2026-09-28 12:45:01] epoch 3:
+[2026-09-28 12:53:27] Train Loss: 5.5552
+Video AUC: 0.6116 AP: 0.3911 F1: 0.4698 AP_tIoU: 0.0529 Val Loss: 5.5636
+[2026-09-28 12:55:38] Val metrics: AUC=0.6116 AP=0.3911 F1=0.4698 AP_tIoU=0.0529 Val Loss=5.5636
+[2026-09-28 12:55:43] Saved best_f1 model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_f1.pth
+[2026-09-28 12:55:49] Saved best_ap model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_ap.pth
+[2026-09-28 12:55:49] epoch 4:
+[2026-09-28 13:04:11] Train Loss: 5.5457
+Video AUC: 0.6096 AP: 0.3943 F1: 0.4444 AP_tIoU: 0.0610 Val Loss: 5.4318
+[2026-09-28 13:06:19] Val metrics: AUC=0.6096 AP=0.3943 F1=0.4444 AP_tIoU=0.0610 Val Loss=5.4318
+[2026-09-28 13:06:25] Saved best_ap model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_ap.pth
+[2026-09-28 13:06:32] Saved best_ap_tiou model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_ap_tiou.pth
+[2026-09-28 13:06:32] epoch 5:
+[2026-09-28 13:15:00] Train Loss: 5.5724
+Video AUC: 0.5970 AP: 0.3767 F1: 0.4470 AP_tIoU: 0.0566 Val Loss: 5.4212
+[2026-09-28 13:17:10] Val metrics: AUC=0.5970 AP=0.3767 F1=0.4470 AP_tIoU=0.0566 Val Loss=5.4212
+[2026-09-28 13:17:10] epoch 6:
+[2026-09-28 13:25:23] Train Loss: 5.5505
+Video AUC: 0.5823 AP: 0.3681 F1: 0.4348 AP_tIoU: 0.0565 Val Loss: 5.3057
+[2026-09-28 13:27:31] Val metrics: AUC=0.5823 AP=0.3681 F1=0.4348 AP_tIoU=0.0565 Val Loss=5.3057
+[2026-09-28 13:27:31] epoch 7:
+[2026-09-28 13:35:48] Train Loss: 5.5558
+Video AUC: 0.6209 AP: 0.3836 F1: 0.4138 AP_tIoU: 0.0577 Val Loss: 5.5111
+[2026-09-28 13:37:52] Val metrics: AUC=0.6209 AP=0.3836 F1=0.4138 AP_tIoU=0.0577 Val Loss=5.5111
+[2026-09-28 13:37:52] epoch 8:
+[2026-09-28 13:46:08] Train Loss: 5.5476
+Video AUC: 0.6362 AP: 0.4021 F1: 0.4649 AP_tIoU: 0.0599 Val Loss: 5.5767
+[2026-09-28 13:48:16] Val metrics: AUC=0.6362 AP=0.4021 F1=0.4649 AP_tIoU=0.0599 Val Loss=5.5767
+[2026-09-28 13:48:22] Saved best_ap model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_ap.pth
+[2026-09-28 13:48:22] epoch 9:
+[2026-09-28 13:56:55] Train Loss: 5.5496
+Video AUC: 0.6382 AP: 0.3839 F1: 0.4327 AP_tIoU: 0.0560 Val Loss: 5.5036
+[2026-09-28 13:59:00] Val metrics: AUC=0.6382 AP=0.3839 F1=0.4327 AP_tIoU=0.0560 Val Loss=5.5036
+[2026-09-28 13:59:00] epoch 10:
+[2026-09-28 14:07:22] Train Loss: 5.5521
+Video AUC: 0.6262 AP: 0.3733 F1: 0.4717 AP_tIoU: 0.0522 Val Loss: 5.5596
+[2026-09-28 14:09:30] Val metrics: AUC=0.6262 AP=0.3733 F1=0.4717 AP_tIoU=0.0522 Val Loss=5.5596
+[2026-09-28 14:09:36] Saved best_f1 model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_f1.pth
+[2026-09-28 14:09:36] epoch 11:
+[2026-09-28 14:18:07] Train Loss: 5.5500
+Video AUC: 0.5971 AP: 0.3804 F1: 0.4431 AP_tIoU: 0.0641 Val Loss: 5.5168
+[2026-09-28 14:20:51] Val metrics: AUC=0.5971 AP=0.3804 F1=0.4431 AP_tIoU=0.0641 Val Loss=5.5168
+[2026-09-28 14:20:57] Saved best_ap_tiou model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_ap_tiou.pth
+[2026-09-28 14:20:57] epoch 12:
+[2026-09-28 14:30:46] Train Loss: 5.5330
+Video AUC: 0.6459 AP: 0.4145 F1: 0.4466 AP_tIoU: 0.0612 Val Loss: 5.4691
+[2026-09-28 14:33:00] Val metrics: AUC=0.6459 AP=0.4145 F1=0.4466 AP_tIoU=0.0612 Val Loss=5.4691
+[2026-09-28 14:33:06] Saved best_ap model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_ap.pth
+[2026-09-28 14:33:06] epoch 13:
+[2026-09-28 14:43:35] Train Loss: 5.5502
+Video AUC: 0.6422 AP: 0.4102 F1: 0.4765 AP_tIoU: 0.0575 Val Loss: 5.7051
+[2026-09-28 14:45:55] Val metrics: AUC=0.6422 AP=0.4102 F1=0.4765 AP_tIoU=0.0575 Val Loss=5.7051
+[2026-09-28 14:46:01] Saved best_f1 model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_f1.pth
+[2026-09-28 14:46:01] epoch 14:
+[2026-09-28 14:56:21] Train Loss: 5.5511
+Video AUC: 0.6303 AP: 0.4066 F1: 0.4549 AP_tIoU: 0.0617 Val Loss: 5.5871
+[2026-09-28 14:58:57] Val metrics: AUC=0.6303 AP=0.4066 F1=0.4549 AP_tIoU=0.0617 Val Loss=5.5871
+[2026-09-28 14:58:57] epoch 15:
+[2026-09-28 15:09:08] Train Loss: 5.5466
+Video AUC: 0.6297 AP: 0.4043 F1: 0.4470 AP_tIoU: 0.0608 Val Loss: 5.5729
+[2026-09-28 15:11:24] Val metrics: AUC=0.6297 AP=0.4043 F1=0.4470 AP_tIoU=0.0608 Val Loss=5.5729
+[2026-09-28 15:11:24] epoch 16:
+[2026-09-28 15:19:56] Train Loss: 5.5468
+Video AUC: 0.6339 AP: 0.4080 F1: 0.4427 AP_tIoU: 0.0628 Val Loss: 5.5607
+[2026-09-28 15:22:08] Val metrics: AUC=0.6339 AP=0.4080 F1=0.4427 AP_tIoU=0.0628 Val Loss=5.5607
+[2026-09-28 15:22:08] epoch 17:
+[2026-09-28 15:30:25] Train Loss: 5.5435
+Video AUC: 0.6362 AP: 0.4112 F1: 0.4496 AP_tIoU: 0.0646 Val Loss: 5.6015
+[2026-09-28 15:32:29] Val metrics: AUC=0.6362 AP=0.4112 F1=0.4496 AP_tIoU=0.0646 Val Loss=5.6015
+[2026-09-28 15:32:35] Saved best_ap_tiou model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_ap_tiou.pth
+[2026-09-28 15:32:35] epoch 18:
+[2026-09-28 15:40:53] Train Loss: 5.5393
+Video AUC: 0.6516 AP: 0.4067 F1: 0.4644 AP_tIoU: 0.0581 Val Loss: 5.6229
+[2026-09-28 15:43:00] Val metrics: AUC=0.6516 AP=0.4067 F1=0.4644 AP_tIoU=0.0581 Val Loss=5.6229
+[2026-09-28 15:43:06] Saved best_auc model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_auc.pth
+[2026-09-28 15:43:06] epoch 19:
+[2026-09-28 15:51:27] Train Loss: 5.5506
+Video AUC: 0.6609 AP: 0.4302 F1: 0.5133 AP_tIoU: 0.0634 Val Loss: 5.5820
+[2026-09-28 15:53:39] Val metrics: AUC=0.6609 AP=0.4302 F1=0.5133 AP_tIoU=0.0634 Val Loss=5.5820
+[2026-09-28 15:53:45] Saved best_f1 model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_f1.pth
+[2026-09-28 15:53:51] Saved best_ap model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_ap.pth
+[2026-09-28 15:53:58] Saved best_auc model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_auc.pth
+[2026-09-28 15:53:58] epoch 20:
+[2026-09-28 16:02:26] Train Loss: 5.5476
+Video AUC: 0.6039 AP: 0.3833 F1: 0.4639 AP_tIoU: 0.0520 Val Loss: 5.6011
+[2026-09-28 16:04:35] Val metrics: AUC=0.6039 AP=0.3833 F1=0.4639 AP_tIoU=0.0520 Val Loss=5.6011
+[2026-09-28 16:04:35] epoch 21:
+[2026-09-28 16:12:45] Train Loss: 5.5498
+Video AUC: 0.6362 AP: 0.4095 F1: 0.4454 AP_tIoU: 0.0549 Val Loss: 5.5694
+[2026-09-28 16:14:49] Val metrics: AUC=0.6362 AP=0.4095 F1=0.4454 AP_tIoU=0.0549 Val Loss=5.5694
+[2026-09-28 16:14:49] epoch 22:
+[2026-09-28 16:22:59] Train Loss: 5.5469
+Video AUC: 0.6500 AP: 0.4195 F1: 0.4591 AP_tIoU: 0.0627 Val Loss: 5.5308
+[2026-09-28 16:24:56] Val metrics: AUC=0.6500 AP=0.4195 F1=0.4591 AP_tIoU=0.0627 Val Loss=5.5308
+[2026-09-28 16:24:56] epoch 23:
+[2026-09-28 16:33:18] Train Loss: 5.5436
+Video AUC: 0.5968 AP: 0.3489 F1: 0.3273 AP_tIoU: 0.0513 Val Loss: 5.4030
+[2026-09-28 16:35:12] Val metrics: AUC=0.5968 AP=0.3489 F1=0.3273 AP_tIoU=0.0513 Val Loss=5.4030
+[2026-09-28 16:35:12] epoch 24:
+[2026-09-28 16:43:56] Train Loss: 5.5489
+Video AUC: 0.6442 AP: 0.4118 F1: 0.4740 AP_tIoU: 0.0651 Val Loss: 5.5161
+[2026-09-28 16:46:01] Val metrics: AUC=0.6442 AP=0.4118 F1=0.4740 AP_tIoU=0.0651 Val Loss=5.5161
+[2026-09-28 16:46:07] Saved best_ap_tiou model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_ap_tiou.pth
+[2026-09-28 16:46:07] epoch 25:
+[2026-09-28 16:55:19] Train Loss: 5.5459
+Video AUC: 0.6195 AP: 0.4023 F1: 0.4725 AP_tIoU: 0.0629 Val Loss: 5.5112
+[2026-09-28 16:57:33] Val metrics: AUC=0.6195 AP=0.4023 F1=0.4725 AP_tIoU=0.0629 Val Loss=5.5112
+[2026-09-28 16:57:33] epoch 26:
+[2026-09-28 17:08:57] Train Loss: 5.5426
+Video AUC: 0.6552 AP: 0.4228 F1: 0.4938 AP_tIoU: 0.0661 Val Loss: 5.5750
+[2026-09-28 17:12:35] Val metrics: AUC=0.6552 AP=0.4228 F1=0.4938 AP_tIoU=0.0661 Val Loss=5.5750
+[2026-09-28 17:12:44] Saved best_ap_tiou model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_ap_tiou.pth
+[2026-09-28 17:12:44] epoch 27:
+[2026-09-28 17:22:32] Train Loss: 5.5461
+Video AUC: 0.6058 AP: 0.3936 F1: 0.4352 AP_tIoU: 0.0702 Val Loss: 5.4823
+[2026-09-28 17:24:35] Val metrics: AUC=0.6058 AP=0.3936 F1=0.4352 AP_tIoU=0.0702 Val Loss=5.4823
+[2026-09-28 17:24:41] Saved best_ap_tiou model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_ap_tiou.pth
+[2026-09-28 17:24:41] epoch 28:
+[2026-09-28 17:33:18] Train Loss: 5.5255
+Video AUC: 0.6894 AP: 0.4435 F1: 0.5108 AP_tIoU: 0.0747 Val Loss: 5.5585
+[2026-09-28 17:35:32] Val metrics: AUC=0.6894 AP=0.4435 F1=0.5108 AP_tIoU=0.0747 Val Loss=5.5585
+[2026-09-28 17:35:38] Saved best_ap model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_ap.pth
+[2026-09-28 17:35:43] Saved best_auc model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_auc.pth
+[2026-09-28 17:35:48] Saved best_ap_tiou model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_ap_tiou.pth
+[2026-09-28 17:35:48] epoch 29:
+[2026-09-28 17:44:07] Train Loss: 5.5093
+Video AUC: 0.6996 AP: 0.4550 F1: 0.5259 AP_tIoU: 0.0717 Val Loss: 5.4698
+[2026-09-28 17:46:16] Val metrics: AUC=0.6996 AP=0.4550 F1=0.5259 AP_tIoU=0.0717 Val Loss=5.4698
+[2026-09-28 17:46:22] Saved best_f1 model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_f1.pth
+[2026-09-28 17:46:27] Saved best_ap model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_ap.pth
+[2026-09-28 17:46:33] Saved best_auc model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_auc.pth
+[2026-09-28 17:46:33] epoch 30:
+[2026-09-28 17:54:48] Train Loss: 5.4865
+Video AUC: 0.7145 AP: 0.4854 F1: 0.5508 AP_tIoU: 0.0942 Val Loss: 5.9340
+[2026-09-28 17:56:59] Val metrics: AUC=0.7145 AP=0.4854 F1=0.5508 AP_tIoU=0.0942 Val Loss=5.9340
+[2026-09-28 17:57:04] Saved best_f1 model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_f1.pth
+[2026-09-28 17:57:10] Saved best_ap model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_ap.pth
+[2026-09-28 17:57:16] Saved best_auc model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_auc.pth
+[2026-09-28 17:57:22] Saved best_ap_tiou model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_ap_tiou.pth
+[2026-09-28 17:57:22] epoch 31:
+[2026-09-28 18:05:58] Train Loss: 5.4686
+Video AUC: 0.6991 AP: 0.4392 F1: 0.5227 AP_tIoU: 0.0674 Val Loss: 5.7876
+[2026-09-28 18:07:58] Val metrics: AUC=0.6991 AP=0.4392 F1=0.5227 AP_tIoU=0.0674 Val Loss=5.7876
+[2026-09-28 18:07:58] epoch 32:
+[2026-09-28 18:16:22] Train Loss: 5.4353
+Video AUC: 0.7272 AP: 0.4893 F1: 0.5379 AP_tIoU: 0.0809 Val Loss: 5.6279
+[2026-09-28 18:18:31] Val metrics: AUC=0.7272 AP=0.4893 F1=0.5379 AP_tIoU=0.0809 Val Loss=5.6279
+[2026-09-28 18:18:37] Saved best_ap model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_ap.pth
+[2026-09-28 18:18:43] Saved best_auc model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_auc.pth
+[2026-09-28 18:18:43] epoch 33:
+[2026-09-28 18:28:16] Train Loss: 5.4594
+Video AUC: 0.7045 AP: 0.5107 F1: 0.5300 AP_tIoU: 0.0928 Val Loss: 5.2261
+[2026-09-28 18:30:36] Val metrics: AUC=0.7045 AP=0.5107 F1=0.5300 AP_tIoU=0.0928 Val Loss=5.2261
+[2026-09-28 18:30:42] Saved best_ap model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_ap.pth
+[2026-09-28 18:30:42] epoch 34:
+[2026-09-28 18:41:12] Train Loss: 5.3950
+Video AUC: 0.7269 AP: 0.5004 F1: 0.5398 AP_tIoU: 0.0827 Val Loss: 5.1373
+[2026-09-28 18:43:32] Val metrics: AUC=0.7269 AP=0.5004 F1=0.5398 AP_tIoU=0.0827 Val Loss=5.1373
+[2026-09-28 18:43:32] epoch 35:
+[2026-09-28 18:53:55] Train Loss: 5.3397
+Video AUC: 0.7325 AP: 0.5088 F1: 0.5253 AP_tIoU: 0.0852 Val Loss: 5.0531
+[2026-09-28 18:56:28] Val metrics: AUC=0.7325 AP=0.5088 F1=0.5253 AP_tIoU=0.0852 Val Loss=5.0531
+[2026-09-28 18:56:33] Saved best_auc model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_auc.pth
+[2026-09-28 18:56:33] epoch 36:
+[2026-09-28 19:07:07] Train Loss: 5.2142
+Video AUC: 0.7410 AP: 0.5118 F1: 0.5587 AP_tIoU: 0.0897 Val Loss: 5.7441
+[2026-09-28 19:09:34] Val metrics: AUC=0.7410 AP=0.5118 F1=0.5587 AP_tIoU=0.0897 Val Loss=5.7441
+[2026-09-28 19:09:39] Saved best_f1 model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_f1.pth
+[2026-09-28 19:09:45] Saved best_ap model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_ap.pth
+[2026-09-28 19:09:50] Saved best_auc model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_auc.pth
+[2026-09-28 19:09:50] epoch 37:
+[2026-09-28 19:20:23] Train Loss: 5.1833
+Video AUC: 0.7531 AP: 0.5362 F1: 0.5263 AP_tIoU: 0.0945 Val Loss: 4.8868
+[2026-09-28 19:22:27] Val metrics: AUC=0.7531 AP=0.5362 F1=0.5263 AP_tIoU=0.0945 Val Loss=4.8868
+[2026-09-28 19:22:32] Saved best_ap model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_ap.pth
+[2026-09-28 19:22:38] Saved best_auc model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_auc.pth
+[2026-09-28 19:22:44] Saved best_ap_tiou model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_ap_tiou.pth
+[2026-09-28 19:22:44] epoch 38:
+[2026-09-28 19:33:41] Train Loss: 5.2508
+Video AUC: 0.7653 AP: 0.5814 F1: 0.5200 AP_tIoU: 0.1027 Val Loss: 5.0080
+[2026-09-28 19:35:50] Val metrics: AUC=0.7653 AP=0.5814 F1=0.5200 AP_tIoU=0.1027 Val Loss=5.0080
+[2026-09-28 19:35:55] Saved best_ap model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_ap.pth
+[2026-09-28 19:36:01] Saved best_auc model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_auc.pth
+[2026-09-28 19:36:07] Saved best_ap_tiou model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_ap_tiou.pth
+[2026-09-28 19:36:07] epoch 39:
+[2026-09-28 19:46:49] Train Loss: 5.1552
+Video AUC: 0.7593 AP: 0.5483 F1: 0.5761 AP_tIoU: 0.0961 Val Loss: 5.0461
+[2026-09-28 19:49:22] Val metrics: AUC=0.7593 AP=0.5483 F1=0.5761 AP_tIoU=0.0961 Val Loss=5.0461
+[2026-09-28 19:49:27] Saved best_f1 model to /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/outputs/epoch40_stras_fold0/models/best_f1.pth
+[1;34mwandb[0m: 
+[1;34mwandb[0m: You can sync this run to the cloud by running:
+[1;34mwandb[0m: [1mwandb sync /storage/projects/vinkle/surg_iae/code/kowshik/reference_repos/DBT-Bleed/wandb/offline-run-20260928_121223-6qrja81n[0m
+[1;34mwandb[0m: Find logs at: [1;35mwandb/offline-run-20260928_121223-6qrja81n/logs[0m

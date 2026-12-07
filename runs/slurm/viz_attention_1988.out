@@ -1,0 +1,5 @@
+device: cuda
+grid_size: (16, 16)  num_prefix_tokens: 5
+saved /storage/projects/vinkle/surg_iae/code/kowshik/docs/figures/bleeding_similarity.png
+saved /storage/projects/vinkle/surg_iae/code/kowshik/docs/figures/negative_similarity.png
+ATTENTION VIZ OK

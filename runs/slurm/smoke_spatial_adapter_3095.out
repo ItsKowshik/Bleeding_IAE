@@ -1,0 +1,8 @@
+node: WSAI-04
+GPU 0: Tesla V100-SXM2-32GB (UUID: GPU-553f8a22-8a00-3f3b-8ffd-2684beb47f7e)
+device: cuda  epochs: 2  run_name: smoke_spatial_adapter
+train videos: 40  val videos: 10
+model params: 989,829 (spatial adapter: 99,969)
+epoch   0  train_loss 1.3998  val_mAP 0.0022  bleeding_AP 0.0024  mechanical_AP 0.0020
+epoch   1  train_loss 1.2500  val_mAP 0.0109  bleeding_AP 0.0178  mechanical_AP 0.0040
+TRAINING OK, best val mAP 0.0109, run dir: /storage/projects/vinkle/surg_iae/code/kowshik/runs/smoke_spatial_adapter

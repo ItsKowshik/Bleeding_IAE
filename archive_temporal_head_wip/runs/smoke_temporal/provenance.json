@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-08-26T14:58:53",
+  "hostname": "WSAI-CLUSTER",
+  "slurm_job_id": null,
+  "python": "3.10.21",
+  "platform": "Linux-6.8.0-136-generic-x86_64-with-glibc2.39",
+  "torch": "2.7.1+cu118",
+  "cuda_available": false,
+  "git_commit": null,
+  "seed": 1234,
+  "epochs": 2,
+  "hidden_dim": 256,
+  "num_levels": 7,
+  "learning_rate": 0.0001,
+  "best_val_mAP": 0.01081341868712582,
+  "total_seconds": 23.5,
+  "command": "scripts/train_temporal.py --epochs 2 --run-name smoke_temporal"
+}

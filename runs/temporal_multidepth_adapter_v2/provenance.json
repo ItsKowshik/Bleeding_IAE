@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-09-30T12:57:34",
+  "hostname": "WSAI-04",
+  "slurm_job_id": "3182",
+  "python": "3.10.21",
+  "platform": "Linux-6.8.0-137-generic-x86_64-with-glibc2.39",
+  "torch": "2.7.1+cu118",
+  "cuda_available": true,
+  "git_commit": null,
+  "seed": 1234,
+  "epochs": 40,
+  "hidden_dim": 256,
+  "num_levels": 7,
+  "learning_rate": 0.0001,
+  "adapter_hidden": 128,
+  "num_depths": 2,
+  "best_val_mAP": 0.09188427065325937,
+  "total_seconds": 16610.4,
+  "command": "scripts/train_temporal_multidepth_adapter.py --epochs 40 --run-name temporal_multidepth_adapter_v2"
+}
