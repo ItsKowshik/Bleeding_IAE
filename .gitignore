@@ -1,0 +1,31 @@
+# Code and docs only. Data, features, environments, checkpoints and the DBT-Bleed checkout stay on the cluster.
+/data/
+/envs/
+/reference_repos/
+__pycache__/
+*.pyc
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.npy
+*.pkl
+*.err
+wandb/
+.ipynb_checkpoints/
+
+# Run records only (logs, metrics, provenance, results, Slurm .out); nothing else under runs/
+/runs/**
+!/runs/**/
+!/runs/**/log.txt
+!/runs/**/metrics.json
+!/runs/**/provenance.json
+!/runs/**/result.json
+!/runs/slurm/*.out
+/archive_temporal_head_wip/runs/**
+!/archive_temporal_head_wip/runs/**/
+!/archive_temporal_head_wip/runs/**/log.txt
+!/archive_temporal_head_wip/runs/**/metrics.json
+!/archive_temporal_head_wip/runs/**/provenance.json
+!/archive_temporal_head_wip/runs/**/result.json
+!/archive_temporal_head_wip/runs/slurm/*.out
