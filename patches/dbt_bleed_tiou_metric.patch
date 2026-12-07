@@ -1,0 +1,149 @@
+diff --git a/test.py b/test.py
+index 437dbd7..737a2a6 100644
+--- a/test.py
++++ b/test.py
+@@ -17,6 +17,13 @@ from sklearn.metrics import roc_auc_score, average_precision_score, precision_re
+ from loss import  Loss_detection
+ from Prompt.promptChooser import PromptChooser
+ 
++# --- [kowshik addition] AP@tIoU alongside their own F1/MCC/AUC, computed
++# from the same `predictions` list test() already builds -- see the call
++# site below (search "kowshik addition") and
++# code/kowshik/scripts/dbt_bleed_tiou_metric.py for the implementation.
++sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "scripts"))
++from dbt_bleed_tiou_metric import compute_ap_tiou  # noqa: E402
++
+ os.environ["TOKENIZERS_PARALLELISM"] = "false"
+ 
+ import warnings
+@@ -372,6 +379,23 @@ def main():
+             log_line(f"Sev-weighted AP:      {sev_metrics['weighted_ap']:.4f}")
+             log_line(f"Sev-weighted Recall:  {sev_metrics['weighted_recall']:.4f}")
+ 
++        # --- [kowshik addition] AP@tIoU, from the same predictions list ---
++        # NOT a replacement for their metrics above -- an addition. Ground
++        # truth comes from our own index (bleeding events, position-based),
++        # independent of their CSV's window-level gt label. See
++        # code/kowshik/scripts/dbt_bleed_tiou_metric.py for the parsing/
++        # grouping logic and code/kowshik/docs/ for the caveat that scoring
++        # a whole 300-frame clip as one predicted interval structurally
++        # under-scores against short (median ~54-62s) real events -- a
++        # metric-mismatch artifact, not necessarily a quality signal.
++        per_thresh_tiou, mean_ap_tiou, n_parsed, n_skipped = compute_ap_tiou(predictions)
++        log_line("")
++        log_line("--- [kowshik addition] AP @ temporal IoU (not part of original DBT-Bleed eval) ---")
++        log_line(f"Proposals parsed: {n_parsed}  (skipped: {n_skipped})")
++        for thr, ap in per_thresh_tiou.items():
++            log_line(f"  tIoU {thr}: {ap:.4f}")
++        log_line(f"Mean AP@tIoU (0.1-0.5): {mean_ap_tiou:.4f}")
++
+         log_line("=" * 80)
+         pred_path = predictions_dir / f"predictions_{timestamp}.csv"
+         with open(pred_path, "w", encoding="utf-8") as f:
+diff --git a/train.py b/train.py
+index cf06e03..07e40a7 100644
+--- a/train.py
++++ b/train.py
+@@ -23,6 +23,13 @@ from loss import Loss_detection  # NOTE: FocalLoss, BinaryDiceLoss used only by
+ # from utils import augment
+ import wandb
+ import random
++
++# --- [kowshik addition] AP@tIoU computed during training's own validation
++# pass, alongside their F1/AP/AUC -- not a replacement. See test()'s
++# clip_path collection below and code/kowshik/scripts/dbt_bleed_tiou_metric.py
++sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "scripts"))
++from dbt_bleed_tiou_metric import compute_ap_tiou  # noqa: E402
++
+ os.environ["TOKENIZERS_PARALLELISM"] = "false"
+ 
+ import warnings
+@@ -342,6 +349,7 @@ def main():
+             is_train=False,
+             entropy_method=args.entropy_method,
+             segment_size=args.segment_size,
++            return_path=True,  # [kowshik addition] needed to build AP@tIoU proposals
+         )
+         train_loader_kwargs = {'batch_size': args.batch_size, **kwargs}
+         if args.use_weighted_sampler:
+@@ -476,6 +484,7 @@ def main():
+     best_f1 = -1.0
+     best_ap = -1.0
+     best_auc = -1.0
++    best_ap_tiou = -1.0  # [kowshik addition]
+     log_line(f"Run dir: {run_root}")
+     log_line(f"Models dir: {models_dir}")
+     log_line(f"Predictions dir: {predictions_dir}")
+@@ -615,7 +624,7 @@ def main():
+                 metrics, sim_text, val_loss = test(args, model, test_loader, text_chooser, loss_det, use_video=True, val_step_limit=args.val_epoch_step_size)
+                 log_line(
+                     f"Val metrics: AUC={metrics['auc']:.4f} AP={metrics['ap']:.4f} "
+-                    f"F1={metrics['f1']:.4f} Val Loss={val_loss:.4f}"
++                    f"F1={metrics['f1']:.4f} AP_tIoU={metrics['ap_tiou']:.4f} Val Loss={val_loss:.4f}"
+                 )
+                 wandb.log({
+                     'epoch': epoch,
+@@ -623,6 +632,7 @@ def main():
+                     "AUC": metrics["auc"],
+                     "AP": metrics["ap"],
+                     "F1": metrics["f1"],
++                    "AP_tIoU": metrics["ap_tiou"],  # [kowshik addition]
+                     'train_loss': np.mean(loss_list),
+                     'val_loss': val_loss,
+                 })
+@@ -652,6 +662,11 @@ def main():
+                         ckp_path = models_dir / "best_auc.pth"
+                         torch.save(save_dict, ckp_path)
+                         log_line(f"Saved best_auc model to {ckp_path}")
++                    if metrics["ap_tiou"] > best_ap_tiou:  # [kowshik addition]
++                        best_ap_tiou = metrics["ap_tiou"]
++                        ckp_path = models_dir / "best_ap_tiou.pth"
++                        torch.save(save_dict, ckp_path)
++                        log_line(f"Saved best_ap_tiou model to {ckp_path}")
+             # --- [DBT-Bleed] image-anomaly path disabled (kept for reference) ---
+             # else:
+                 # result, auc, pauc, sim_text, val_loss = test(args, model, test_loader, text_chooser, loss_det, use_video=use_video, val_step_limit=args.val_epoch_step_size)
+@@ -715,13 +730,14 @@ def test(args, model, test_loader, text_chooser, loss_det, use_video=False, val_
+     det_final = []
+     seg_final = []
+     val_loss_list = []
++    clip_paths = []  # [kowshik addition]
+ 
+     with torch.no_grad():
+         text_features = text_chooser()  # [768,2]
+         sim_text = F.cosine_similarity(text_features[:, 0], text_features[:, 1], dim=0)
+ 
+     if use_video:
+-        for val_step_i, (video, y) in enumerate(tqdm(test_loader, desc="[Validation]",
++        for val_step_i, (video, y, clip_path) in enumerate(tqdm(test_loader, desc="[Validation]",
+                                                        total=val_step_limit or len(test_loader), leave=False)):
+             if val_step_limit is not None and val_step_i >= val_step_limit:
+                 break
+@@ -739,6 +755,7 @@ def test(args, model, test_loader, text_chooser, loss_det, use_video=False, val_
+                 val_loss_list.append(det_loss.item())
+                 det_final.extend(anomaly_scores_all.cpu().numpy())
+                 gt_list.extend(y.cpu().detach().numpy())
++                clip_paths.extend(clip_path)  # [kowshik addition]
+     # --- [DBT-Bleed] image-anomaly path disabled (kept for reference) ---
+     # else:
+         # for val_step_i, (image, y, mask) in enumerate(tqdm(test_loader, desc="[Validation]",
+@@ -789,7 +806,18 @@ def test(args, model, test_loader, text_chooser, loss_det, use_video=False, val_
+         det_scores = (det_scores - det_scores.min()) / (1e-4 + det_scores.max() - det_scores.min())
+         metrics = _compute_video_metrics(det_scores, gt_list)
+         avg_val_loss = float(np.mean(val_loss_list)) if val_loss_list else float("nan")
+-        print(f"Video AUC: {metrics['auc']:.4f} AP: {metrics['ap']:.4f} F1: {metrics['f1']:.4f} Val Loss: {avg_val_loss:.4f}")
++
++        # --- [kowshik addition] AP@tIoU, from the same clip scores/paths ---
++        # NOT a replacement for metrics['ap'] etc above. Ground truth comes
++        # from our own index (bleeding events), independent of the CSV's
++        # window-level gt label. See code/kowshik/scripts/dbt_bleed_tiou_metric.py.
++        tiou_predictions = [{"clip_path": p, "score": float(s)} for p, s in zip(clip_paths, det_scores)]
++        per_thresh_tiou, mean_ap_tiou, n_parsed, n_skipped = compute_ap_tiou(tiou_predictions)
++        metrics["ap_tiou"] = mean_ap_tiou
++        metrics["ap_tiou_per_threshold"] = per_thresh_tiou
++
++        print(f"Video AUC: {metrics['auc']:.4f} AP: {metrics['ap']:.4f} F1: {metrics['f1']:.4f} "
++              f"AP_tIoU: {mean_ap_tiou:.4f} Val Loss: {avg_val_loss:.4f}")
+         return metrics, sim_text, avg_val_loss
+ 
+     # --- [DBT-Bleed] image-anomaly path disabled (kept for reference) ---
